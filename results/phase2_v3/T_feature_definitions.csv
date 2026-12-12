@@ -1,0 +1,50 @@
+feature,kind,definition
+ph,raw,ph
+temp,raw,temp
+ce,raw,ce
+rpm,raw,rpm
+sa,raw,sa
+fg_complexing,raw,fg_complexing
+fg_polar,raw,fg_polar
+fg_any,raw,fg_any
+ags_aged,raw,ags_aged
+ags_virgin,raw,ags_virgin
+ph_missing,raw,ph_missing
+temp_missing,raw,temp_missing
+rpm_missing,raw,rpm_missing
+sa_missing,raw,sa_missing
+metal_cd,raw,metal_cd
+metal_cr,raw,metal_cr
+metal_hg,raw,metal_hg
+ret_other,raw,ret_other
+ret_pa,raw,ret_pa
+ret_pe,raw,ret_pe
+ret_pet,raw,ret_pet
+ret_pla,raw,ret_pla
+ret_pp,raw,ret_pp
+ret_ps,raw,ret_ps
+ret_pvc,raw,ret_pvc
+temp_log1p,engineered,"log1p(max(temp, 0))"
+ce_log1p,engineered,"log1p(max(ce, 0))"
+rpm_log1p,engineered,"log1p(max(rpm, 0))"
+sa_log1p,engineered,"log1p(max(sa, 0))"
+ce_over_rpm,engineered,ce / rpm
+ce_over_sa,engineered,ce / sa
+ph_x_temp,engineered,ph * temp
+ph_x_ce_log,engineered,ph * ce_log1p
+temp_x_ce_log,engineered,temp * ce_log1p
+ce_log_x_rpm_log,engineered,ce_log1p * rpm_log1p
+cd_x_ph,engineered,metal_cd * ph
+cr_x_ph,engineered,metal_cr * ph
+hg_x_ph,engineered,metal_hg * ph
+cd_x_ce_log,engineered,metal_cd * ce_log1p
+cr_x_ce_log,engineered,metal_cr * ce_log1p
+hg_x_ce_log,engineered,metal_hg * ce_log1p
+cd_x_sa_log,engineered,metal_cd * sa_log1p
+cr_x_sa_log,engineered,metal_cr * sa_log1p
+hg_x_sa_log,engineered,metal_hg * sa_log1p
+aged_x_fg_any,engineered,ags_aged * fg_any
+aged_x_fg_complexing,engineered,ags_aged * fg_complexing
+ret_pa_x_fg_any,engineered,ret_pa * fg_any
+ret_pe_x_fg_any,engineered,ret_pe * fg_any
+ret_ps_x_fg_any,engineered,ret_ps * fg_any

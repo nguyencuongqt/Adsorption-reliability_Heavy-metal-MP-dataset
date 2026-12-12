@@ -1,14 +1,8 @@
-name: adsorption-reliability-study
+name: adsorption-reliability-ems
 channels:
   - conda-forge
 dependencies:
   - python=3.12
-  - numpy
-  - pandas
-  - scikit-learn
-  - matplotlib
-  - shap
-  - lightgbm
-  - scipy
-  - pillow
   - pip
+  - pip:
+      - -r requirements.txt

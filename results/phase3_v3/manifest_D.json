@@ -1,0 +1,38 @@
+{
+  "python": "3.12.10",
+  "numpy": "2.3.5",
+  "pandas": "3.0.1",
+  "scikit_learn": "1.9.0",
+  "lightgbm": "4.6.0",
+  "shap": "0.52.0",
+  "catboost": "1.2.10",
+  "gpboost": "1.8.0",
+  "rf_params": {
+    "n_estimators": 300,
+    "max_features": 0.5,
+    "min_samples_leaf": 3,
+    "n_jobs": -1
+  },
+  "catboost_params": {
+    "iterations": 500,
+    "depth": 6,
+    "learning_rate": 0.05,
+    "l2_leaf_reg": 3.0,
+    "verbose": 0,
+    "thread_count": -1,
+    "allow_writing_files": false
+  },
+  "null_seeds": [
+    31415,
+    1,
+    2,
+    3,
+    4
+  ],
+  "boruta_iter": 20,
+  "cv_repeats": 10,
+  "quick": false,
+  "part": "D",
+  "dataset": "data/modeling_dataset_v3.csv",
+  "runtime_s": 1188.2
+}

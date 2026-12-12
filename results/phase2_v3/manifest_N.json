@@ -1,0 +1,21 @@
+{
+  "python": "3.12.10",
+  "numpy": "2.3.5",
+  "pandas": "3.0.1",
+  "scikit_learn": "1.9.0",
+  "lightgbm": "4.6.0",
+  "shap": "0.52.0",
+  "parts": [
+    "N"
+  ],
+  "quick": false,
+  "cv_repeats": 10,
+  "null_seeds": [
+    31415,
+    1,
+    2,
+    3,
+    4
+  ],
+  "runtime_s": 5519.1
+}

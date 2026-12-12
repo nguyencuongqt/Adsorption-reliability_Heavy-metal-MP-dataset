@@ -1,56 +1,8 @@
-# Python cache and compiled files
 __pycache__/
 *.py[cod]
-
-# Virtual environments
 .venv/
-venv/
-env/
-
-# Tooling and test caches
 .pytest_cache/
-.mypy_cache/
-.ruff_cache/
-
-# Jupyter checkpoints
-.ipynb_checkpoints/
-
-# Local outputs and previews
-tmp/
-tmp_*
-
-# Submission working files kept outside the public repository
-manuscript_package/
-docs/
-pdf_references/
-pdf_literature studies/
-data/legacy_reference/
-*.docx
-*.tiff
-*.tif
-~$*
-
-# Local artwork and duplicate exports
-Fig 1_Framework.svg
-GA.svg
-GA.svg.*
-
-# Internal literature and availability audits
-results/external_validation/
-results/literature_audit/
-results/descriptive_audit/
-results/external_validation_2026/
-
-# Local, non-distributable external-validation material and its standalone release checkout
-external data 2026/
-release_repository/
-
-# Large or duplicate result exports
-results/figures/
-results/**/*.pdf
-results/**/*.tiff
-results/**/*.tif
-
-# Local manuscript assembly helpers
-scripts/10_build_manuscript_package.py
-scripts/11_build_manuscript_docx.py
+catboost_info/
+*.tmp
+results/logs*/
+results/*_quick/

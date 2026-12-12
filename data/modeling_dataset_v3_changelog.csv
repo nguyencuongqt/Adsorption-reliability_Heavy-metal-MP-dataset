@@ -1,0 +1,7 @@
+id,rows,exp_ids,column,old_values,new_value,flag,reason
+A1,105,AUT14_EXP01;AUT14_EXP02;AUT14_EXP03;AUT14_EXP04;AUT14_EXP05;AUT14_EXP06;AUT14_EXP07;AUT14_EXP08;AUT14_EXP09;AUT14_EXP10;AUT14_EXP11;AUT14_EXP12,rpm,140.0,150.0,exact,"Wang 2022 (STOTEN 845, 157109) Sect. 2.3: isotherm vials 'shaken at 150 rpm and 25 C for 48 h'; v2 had 140"
+A2,1,AUT11_EXP03,temp,nan,5.0,exact,Li 2022c: isotherms at 278-308 K; the other rows of AUT11_EXP03 are 5 C (single blank cell)
+A3,6,AUT15_EXP04,exp_id,AUT15_EXP04,AUT15_EXP03,exact,Zhao 2022 Fig. 6a: one 318 K Cd(II) isotherm of 10 points was split into EXP03 (4) and EXP04 (6)
+B1,40,AUT19_EXP01;AUT19_EXP02;AUT19_EXP03;AUT19_EXP04;AUT19_EXP05;AUT19_EXP06;AUT19_EXP07;AUT19_EXP08,temp,nan,10.0,exact,"Zhang 2024 Sect. 2.4: isotherm conditions 'consistent with the adsorption kinetic experiments' (10 C, 120 r/min)"
+C1,105,AUT14_EXP01;AUT14_EXP02;AUT14_EXP03;AUT14_EXP04;AUT14_EXP05;AUT14_EXP06;AUT14_EXP07;AUT14_EXP08;AUT14_EXP09;AUT14_EXP10;AUT14_EXP11;AUT14_EXP12,ph,nan,6.0,approximate,Wang 2022: isotherm solution pH 'about 6.0'; 'the pH value (6.0) of the adsorption solution'
+C2,30,AUT01_EXP01;AUT01_EXP02;AUT01_EXP03;AUT01_EXP04;AUT01_EXP05,temp,25.0,25.0,approximate,Li 2019: 'room temperature'; coded 25 C in v1/v2 (unchanged)

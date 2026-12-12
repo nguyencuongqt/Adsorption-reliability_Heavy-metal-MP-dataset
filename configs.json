@@ -1,0 +1,60 @@
+{
+  "dataset_path": "data/modeling_dataset_v3.csv",
+  "target_column": "qe",
+  "id_columns": ["aut_id", "exp_id"],
+  "excluded_columns": ["fold_aut_id", "fold_exp_id"],
+  "random_state": 42,
+  "random_cv": {
+    "n_splits": 5,
+    "n_repeats": 3
+  },
+  "group_cv": {
+    "n_splits": 5
+  },
+  "target_transform": {
+    "clip_quantile": 0.995,
+    "max_log_prediction": 4.0
+  },
+  "models": {
+    "elastic_net": {
+      "alpha": 0.01,
+      "l1_ratio": 0.5,
+      "max_iter": 20000
+    },
+    "lightgbm": {
+      "n_estimators": 300,
+      "learning_rate": 0.05,
+      "num_leaves": 31,
+      "min_child_samples": 20,
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.8,
+      "reg_lambda": 1.0,
+      "verbosity": -1,
+      "n_jobs": 1
+    },
+    "mlp_regressor": {
+      "hidden_layer_sizes": [64, 32],
+      "activation": "relu",
+      "solver": "adam",
+      "alpha": 0.001,
+      "learning_rate_init": 0.001,
+      "early_stopping": true,
+      "validation_fraction": 0.15,
+      "n_iter_no_change": 30,
+      "max_iter": 1500
+    }
+  },
+  "null_features": {
+    "seed": 31415,
+    "names": [
+      "null_random_normal",
+      "null_random_uniform",
+      "null_random_binary",
+      "null_perm_ph",
+      "null_perm_ce",
+      "null_study_random_effect",
+      "null_exp_random_effect"
+    ]
+  }
+}

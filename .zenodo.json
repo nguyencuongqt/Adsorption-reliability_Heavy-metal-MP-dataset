@@ -1,0 +1,19 @@
+{
+  "title": "Null controls for machine-learning models of heavy-metal adsorption onto microplastics: data, code and results",
+  "upload_type": "software",
+  "description": "Data set (1009 equilibrium observations of Cd(II), Cr(VI) and Hg(II) adsorption onto microplastics from 23 studies), analysis code and machine-readable results for the article 'Stable but spurious: null controls expose study fingerprints in machine-learning models of heavy-metal adsorption onto microplastics' (submitted to Environmental Modelling & Software). Code under the MIT licence; data and results under CC BY 4.0 (see LICENSE-DATA).",
+  "creators": [
+    {"name": "Bui, Vu Khac Hoang", "affiliation": "HUTECH University"},
+    {"name": "Truong, Hai Bang", "affiliation": "Van Lang University"},
+    {"name": "Kravchenko, Ekaterina", "affiliation": "Southern Federal University"},
+    {"name": "Bui, Pham Phuong Thanh", "affiliation": "Thu Dau Mot University"},
+    {"name": "Liu, Chong", "affiliation": "University of Auckland"},
+    {"name": "Tran, Quoc Ba", "affiliation": "Duy Tan University"},
+    {"name": "Nguyen, Xuan Cuong", "affiliation": "Duy Tan University"}
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": ["microplastics", "heavy-metal adsorption", "grouped cross-validation", "feature importance",
+               "null controls", "literature-compiled data"],
+  "version": "1.0.0"
+}

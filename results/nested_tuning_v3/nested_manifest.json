@@ -1,0 +1,8 @@
+{
+  "dataset_path": "data/modeling_dataset_v3.csv",
+  "dataset_sha256": "f005ccf8a103eca789777c51e378bbe300f886a6fa588cbbd342b1fdd2aef885",
+  "outer_split_count": 25,
+  "outer_result_count": 75,
+  "runtime_s": 1847.4,
+  "fixed_reference": "refitted on the same data and outer splits (seed rule of analysis.run_rq1)"
+}

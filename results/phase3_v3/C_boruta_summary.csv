@@ -1,0 +1,4 @@
+regime,n_real_confirmed,n_null_confirmed,null_study_confirmed,null_exp_confirmed,n_pure_noise_confirmed,proxies_confirmed
+group_aut,23.56,2.0,1.0,1.0,0.0,0.76
+group_exp,21.4,2.0,1.0,1.0,0.0,0.64
+random_cv,20.2,2.04,1.0,1.0,0.04,0.6

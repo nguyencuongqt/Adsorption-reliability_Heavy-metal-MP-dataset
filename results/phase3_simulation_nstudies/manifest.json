@@ -1,0 +1,31 @@
+{
+  "python": "3.12.10",
+  "gpboost": "1.8.0",
+  "shap": "0.52.0",
+  "grid": [
+    [
+      60,
+      0.5,
+      true
+    ],
+    [
+      60,
+      1.0,
+      true
+    ],
+    [
+      120,
+      0.5,
+      true
+    ],
+    [
+      120,
+      1.0,
+      true
+    ]
+  ],
+  "reps": 10,
+  "boruta_iter": 20,
+  "quick": false,
+  "runtime_s": 3176.8
+}

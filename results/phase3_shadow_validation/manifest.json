@@ -1,0 +1,18 @@
+{
+  "tasks": 60,
+  "n_studies": [
+    23
+  ],
+  "boruta_iter": 20,
+  "shadows": [
+    "row",
+    "group",
+    "group3",
+    "within"
+  ],
+  "rules": [
+    "max",
+    "own"
+  ],
+  "runtime_s": 1351.1
+}

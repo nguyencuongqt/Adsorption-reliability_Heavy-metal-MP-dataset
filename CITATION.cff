@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use these data or code, please cite the article and this archived release."
+title: "Null controls for machine-learning models of heavy-metal adsorption onto microplastics: data, code and results"
+version: 1.0.0
+date-released: 2026-12-12
+license: MIT
+repository-code: "https://github.com/nguyencuongqt/Adsorption-reliability_Heavy-metal-MP-dataset"
+authors:
+  - family-names: Bui
+    given-names: Vu Khac Hoang
+    affiliation: "CIRTech Institute, HUTECH University, Ho Chi Minh City, Vietnam"
+  - family-names: Truong
+    given-names: Hai Bang
+    affiliation: "Van Lang University, Ho Chi Minh City, Vietnam"
+  - family-names: Kravchenko
+    given-names: Ekaterina
+    affiliation: "Southern Federal University, Rostov-on-Don, Russia"
+  - family-names: Bui
+    given-names: Pham Phuong Thanh
+    affiliation: "Thu Dau Mot University, Ho Chi Minh City, Vietnam"
+  - family-names: Liu
+    given-names: Chong
+    affiliation: "University of Auckland, Auckland, New Zealand"
+  - family-names: Tran
+    given-names: Quoc Ba
+    affiliation: "Duy Tan University, Da Nang, Vietnam"
+  - family-names: Nguyen
+    given-names: Xuan Cuong
+    affiliation: "Duy Tan University, Da Nang, Vietnam"
+    email: nguyenxuancuong4@duytan.edu.vn
+keywords:
+  - microplastics
+  - heavy-metal adsorption
+  - grouped cross-validation
+  - feature importance
+  - null controls
+  - literature-compiled data

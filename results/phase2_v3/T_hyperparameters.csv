@@ -1,0 +1,27 @@
+model,hyperparameter,value
+elastic_net,alpha,0.01
+elastic_net,l1_ratio,0.5
+elastic_net,max_iter,20000
+lightgbm,n_estimators,300
+lightgbm,learning_rate,0.05
+lightgbm,num_leaves,31
+lightgbm,min_child_samples,20
+lightgbm,subsample,0.8
+lightgbm,subsample_freq,1
+lightgbm,colsample_bytree,0.8
+lightgbm,reg_lambda,1.0
+lightgbm,verbosity,-1
+lightgbm,n_jobs,1
+mlp_regressor,hidden_layer_sizes,"[64, 32]"
+mlp_regressor,activation,"""relu"""
+mlp_regressor,solver,"""adam"""
+mlp_regressor,alpha,0.001
+mlp_regressor,learning_rate_init,0.001
+mlp_regressor,early_stopping,true
+mlp_regressor,validation_fraction,0.15
+mlp_regressor,n_iter_no_change,30
+mlp_regressor,max_iter,1500
+all,target_transform,"log1p(clip(qe, 0, q99.5 of training fold))"
+all,prediction_cap,expm1(4.0) = 53.6 mg/g
+elastic_net/mlp,scaling,StandardScaler fit on training fold
+all,imputation,median of training fold

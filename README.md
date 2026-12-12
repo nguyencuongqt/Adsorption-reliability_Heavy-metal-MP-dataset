@@ -1,117 +1,69 @@
-# Reliability of Heavy-Metal Adsorption Models for Microplastics
+# Null controls for machine-learning models of heavy-metal adsorption onto microplastics
 
-This repository contains the analysis dataset, source code, configuration, and
-machine-readable results supporting a study of predictive and interpretive
-reliability in literature-derived adsorption data.
+Data, code and machine-readable results for the article
 
-The dataset contains 1,009 observations from 149 experiments nested within
-23 studies.
+> Bui, V.K.H., Truong, H.B., Kravchenko, E., Bui, P.P.T., Liu, C., Tran, Q.B., Nguyen, X.C. *Stable but spurious: null controls expose study fingerprints in machine-learning models of heavy-metal adsorption onto microplastics.* Submitted to Environmental Modelling & Software.
 
-## Research Questions
+The study audits machine-learning models trained on 1009 equilibrium observations of Cd(II), Cr(VI) and Hg(II) adsorption onto microplastics compiled from 23 published studies (148 experiments). It compares random, experiment-grouped and study-grouped cross-validation, tests 18 model–explainer pairs against typed null controls, compares row-permuted (Boruta) with study-structured shadow features, and checks every diagnostic on a ground-truth simulation with known drivers.
 
-- `RQ1.` How does validation design under grouped literature-derived data affect estimated predictive performance and out-of-domain generalization?
-- `RQ2.` How sensitive are mechanistic conclusions to the choice of feature-importance method, and can synthetic null features identify more trustworthy interpretation methods?
+## Contents
 
-## Core Hypotheses
+| Path | Content |
+|---|---|
+| `data/modeling_dataset_v3.csv` | Analysis data set (1009 rows, 23 studies, 148 experiments) |
+| `data/modeling_dataset_v3_changelog.csv`, `data/modeling_dataset_v2_changelog.csv` | Row-level corrections from v1 to v2 and from v2 to v3, re-checked against the source articles |
+| `data/modeling_dataset.csv`, `data/modeling_dataset_v2.csv` | Earlier versions, kept so that the corrections can be reproduced (`scripts/make_corrected_dataset.py`, `scripts/make_dataset_v3.py`) |
+| `data/study_registry.csv` | Study identifiers (AUT01–AUT23) and source articles |
+| `configs.json` | Dataset path, validation design, fixed model parameters, null-feature seed |
+| `src/adsorption_reliability/` | Feature construction, splits, models and null controls |
+| `scripts/` | One script per analysis block; `reproduce_all.py` runs them all |
+| `results/` | Machine-readable outputs behind every table and figure (see below) |
+| `tests/` | Data, feature, split and configuration contracts |
 
-- `H1.` Random validation overestimates predictive performance relative to experiment-level and study-level grouped validation.
-- `H2.` Predictive performance declines systematically from row-level interpolation to experiment-level and study-level transfer.
-- `H3.` Different model classes respond differently to the hierarchy of generalization difficulty.
-- `H4.` Different feature-importance methods yield materially different feature and mechanism-group rankings.
-- `H5.` Some importance methods assign non-trivial importance to synthetic null features, indicating susceptibility to spurious interpretation.
-- `H6.` Methods that suppress null features and maintain stable rankings across resampling and grouped validation provide more trustworthy evidence of predictive relevance, not causality.
+| Results folder | Article | Script |
+|---|---|---|
+| `results/phase1_v3/` | Table 2–3, Fig. 2–3 (base analysis: EN, MLP, LightGBM; 20 partitions; 20 null seeds) | `run_phase1_reanalysis.py` |
+| `results/phase2_v3/` | Fig. 4, Table S3, S4, S7 (missingness and 11 missing-data strategies) | `run_phase2_missing.py` |
+| `results/phase3_v3/` | Table 2–3, Fig. 2–3 (extended analysis: RF, CatBoost, GPBoost, proxies, Boruta; study bootstrap) | `run_phase3_models.py`, `uncertainty_v3.py` |
+| `results/phase3_group_shadow_real_v3_s20/` | Table 4 (shadow tests on the real data, 20 seeds) | `run_phase3_group_shadow_real.py` |
+| `results/phase3_simulation/`, `results/phase3_simulation_nstudies/` | Fig. 5, Table S12–S13 (ground-truth simulation, 23 and 60/120 studies) | `run_phase3_simulation.py` |
+| `results/phase3_shadow_validation/`, `results/phase3_shadow_validation_nstudies/` | Table S14 (validation of shadow types and decision rules) | `run_phase3_shadow_validation.py` |
+| `results/nested_tuning_v3/` | Table S5 (fixed vs nested-tuned hyperparameters) | `run_nested_tuning_v3.py` |
 
-## Generalization Regimes
+Each results folder contains a `manifest` file with the library versions, seeds, data set and runtime of the run. Figures and manuscript files are not included.
 
-- `random_cv`: row-level interpolation within the observed literature domain
-- `group_exp`: transfer to unseen experiments while some study context remains represented
-- `group_aut`: transfer to unseen studies
+## Installation
 
-Grouped validation matters because this dataset is hierarchical: rows are nested inside experiments and studies, so naive random splitting can leak study fingerprints and inflate apparent performance.
+Python 3.12. With pip:
 
-## Interpretation Philosophy
-
-Feature importance is method-sensitive and model-sensitive. Importance can indicate predictive relevance under a particular model and validation regime, but it is not causal evidence. This study therefore stress-tests interpretation with multiple methods and synthetic null features.
-
-## Repository contents
-
-- `data/inputs/05_modeling_dataset_final.csv`: locked modeling dataset
-- `data/inputs/ml_feature_inventory.csv`: feature inventory
-- `data/inputs/author_year_registry.csv`: study registry
-- `configs/study_config.json`: analysis configuration
-- `src/adsorption_reliability_study/`: analysis modules
-- `scripts/`: command-line runners
-- `results/tables/`: primary machine-readable results
-- `results/nested_tuning/`: nested-tuning sensitivity results
-
-## Environment setup
-
-Create the Conda environment:
-
-```powershell
-conda env create -f environment.yml
-conda activate adsorption-reliability-study
 ```
-
-Alternatively, install the dependencies with pip:
-
-```powershell
 python -m pip install -r requirements.txt
 ```
 
-## Reproducible sensitivity analysis
+or with conda: `conda env create -f environment.yml` and `conda activate adsorption-reliability-ems`.
 
-The nested-tuning analysis is self-contained within this repository:
+## Reproduce
 
-```powershell
-python scripts/13_run_nested_tuning.py
+```
+python -m pytest                      # data and pipeline contracts (seconds)
+python scripts/reproduce_all.py       # all analyses (about 8–10 h on an 8-core laptop)
+python scripts/reproduce_all.py --only simulation shadow_validation
 ```
 
-It retains the locked dataset and outer validation splits, while selecting
-hyperparameters only within each outer-training set. Outputs are written to
-`results/nested_tuning/`.
+Steps: `phase1`, `phase2`, `phase3`, `shadows_real`, `simulation`, `shadow_validation`, `nested_tuning`. All seeds are fixed; tree models run multi-threaded, so the last digits of some results can differ between machines.
 
-## Archived primary analysis
+The SHA-256 of `data/modeling_dataset_v3.csv` is `f005ccf8a103eca789777c51e378bbe300f886a6fa588cbbd342b1fdd2aef885`.
 
-The primary RQ1 and RQ2 tables and figures are retained as analysis artifacts.
-Their original fixed-model pipeline used an external legacy model builder that
-is not distributed in this repository. Therefore, the commands
-`scripts/01_run_rq1.py` through `scripts/03_run_full_study.py` document the
-original workflow but are not presented as a fully standalone reconstruction.
-The nested-tuning runner above is the independently executable sensitivity
-analysis.
+## Notes on the data
 
-## Validation design
+The compilation is a convenience sample of the literature, not the result of a systematic review. Values were extracted from tables, figures and supplementary material of the 23 source articles; covariates (pH, specific surface area, temperature, agitation speed) were recorded only when the article stated them for the isotherm experiments and are otherwise missing. Missingness is therefore a study attribute (see the article, Section 3.1).
 
-- `random_cv`: repeated row-level cross-validation
-- `group_exp`: grouped cross-validation by experiment
-- `group_aut`: grouped cross-validation by study
+## Interpretation boundary
 
-All reported imputation, scaling, target transformation, and model fitting are
-performed within training folds. Feature importance is interpreted as
-predictive relevance under a specified model and validation design, not as
-causal evidence.
+Feature importance measures predictive relevance within a given model, feature representation and validation regime. It is not causal evidence.
 
-## Core results
+## Licence and citation
 
-- Row-level validation produced more optimistic performance than study-level
-  transfer for the nonlinear models.
-- Study-level transfer was weak and variable across model classes.
-- Importance rankings varied across models, methods, and validation regimes.
-- Synthetic null features were used to audit spurious attribution.
+Code: MIT licence (`LICENSE`). Data and results: Creative Commons Attribution 4.0 International (`LICENSE-DATA`). Please cite the article and the archived release (see `CITATION.cff`).
 
-See `results/tables/` for the primary summaries and
-`results/nested_tuning/nested_tuning_report.md` for the tuning sensitivity
-analysis.
-
-## Scope
-
-Submission documents, final figures, working notes, copyrighted literature
-files, temporary renders, and duplicate high-resolution exports are
-intentionally excluded. Final figures were refined separately from the
-code-generated diagnostic plots and are not presented as reproducible outputs
-of this repository. The exploratory external transportability check reported
-in the Supplementary Information is also excluded: its inputs were digitized
-from two independently published 2026 studies and are not redistributed here.
-The public repository is limited to the locked 1,009-observation corpus and
-the analyses that can be reproduced from the included data and dependencies.
+Contact: Xuan Cuong Nguyen, Duy Tan University, Da Nang, Vietnam (nguyenxuancuong4@duytan.edu.vn).

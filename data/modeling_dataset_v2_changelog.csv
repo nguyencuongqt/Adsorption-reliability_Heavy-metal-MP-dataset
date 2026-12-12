@@ -1,0 +1,8 @@
+rows,exp_ids,column,old_values,new_value,reason
+9,AUT15_EXP05,sa,1.263;2.263;3.263;4.263;5.263;6.263;7.263;8.263;9.263,0.263,Zhao 2022 Table 1 (aged PBT 0.263 m2/g); dataset had Excel fill-series 1.263..9.263
+70,AUT04_EXP01;AUT04_EXP02;AUT04_EXP03;AUT04_EXP04;AUT04_EXP05;AUT04_EXP06;AUT04_EXP07,ph,4.0,,"Mao 2020: adsorption in ultrapure water, pH not reported; 4.0 unsupported"
+24,AUT06_EXP01;AUT06_EXP02;AUT06_EXP03;AUT06_EXP04,ph,7.0,,"Gao 2021: adsorption in natural seawater, pH not reported; 7.0 unsupported"
+18,AUT08_EXP01;AUT08_EXP02;AUT08_EXP03,ph,nan,6.0,Yu 2021 p.2: isotherms 'at pH 6'
+7,AUT13_EXP01,ph,nan,6.0,Tang 2022 p.2: 'solution pH value was adjusted to 6.0'
+9,AUT10_EXP02,sa,1.71,1.74,Li 2022 (Pb/Cd) p.3: PP SSA 1.74 m2/g
+10,AUT19_EXP03;AUT19_EXP07,sa,0.53,0.531,Zhang 2024 Table 1: pristine PLA 0.531 m2/g
