@@ -1,6 +1,6 @@
 """Apply a second round of source-verified corrections (data v3).
 
-Evidence: manuscript_package/Improved manuscript after rejection/EMS_draft/audit/data_v3_corrections_proposal.md
+Evidence: the authors' data-v3 corrections proposal (data_v3_corrections_proposal.md, not part of this release)
 (sections A, B and C, approved by the authors). Source texts were re-extracted from the full PDFs.
 Input : data/modeling_dataset_v2.csv      (unchanged)
 Output: data/modeling_dataset_v3.csv
