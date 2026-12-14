@@ -1,4 +1,4 @@
-"""Phase-1 re-analysis after the EAAI rejection.
+"""Phase-1 re-analysis.
 
 Does NOT modify the published pipeline (src/adsorption_reliability/analysis.py);
 it reuses its building blocks and writes everything to results/phase1/.
