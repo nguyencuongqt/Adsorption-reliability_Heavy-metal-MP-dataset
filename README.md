@@ -2,7 +2,7 @@
 
 Data, code and machine-readable results for the article
 
-> Bui, V.K.H., Truong, H.B., Kravchenko, E., Bui, P.P.T., Liu, C., Tran, Q.B., Nguyen, X.C. *Stable but spurious: null controls expose study fingerprints in machine-learning models of heavy-metal adsorption onto microplastics.* Submitted to Environmental Modelling & Software.
+> Bui, V.K.H., Truong, H.B., Kravchenko, E., Bui, P.P.T., Liu, C., Tran, Q.B., Nguyen, X.C. *Stable but spurious: null controls expose study fingerprints in machine-learning models of heavy-metal adsorption onto microplastics.*
 
 The study audits machine-learning models trained on 1009 equilibrium observations of Cd(II), Cr(VI) and Hg(II) adsorption onto microplastics compiled from 23 published studies (148 experiments). It compares random, experiment-grouped and study-grouped cross-validation, tests 18 model–explainer pairs against typed null controls, compares row-permuted (Boruta) with study-structured shadow features, and checks every diagnostic on a ground-truth simulation with known drivers.
 
@@ -40,7 +40,7 @@ Python 3.12. With pip:
 python -m pip install -r requirements.txt
 ```
 
-or with conda: `conda env create -f environment.yml` and `conda activate adsorption-reliability-ems`.
+or with conda: `conda env create -f environment.yml` and `conda activate adsorption-reliability`.
 
 ## Reproduce
 
