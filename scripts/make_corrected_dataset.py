@@ -1,6 +1,6 @@
 """Apply source-verified pH / surface-area corrections to the modelling dataset.
 
-Evidence for every change: manuscript_package/Improved manuscript after rejection/De_xuat_sua_pH_sa.csv
+Evidence for every change: the authors' source-verified correction table (De_xuat_sua_pH_sa.csv, not part of this release)
 Input : data/modeling_dataset.csv          (unchanged)
 Output: data/modeling_dataset_v2.csv
         data/modeling_dataset_v2_changelog.csv
